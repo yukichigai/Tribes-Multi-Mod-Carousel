@@ -63,7 +63,7 @@ If you have all the mods installed that you want available on the server, run **
 If you want your server to start with a specific mod rather than the base game, modify config\nextmod.cs. For example, if you wanted the server to start running Shifter_v1YXtreme the file would be as follows:
 
 ```
-$NextMod = "Shifter_v1YXtreme";
+$nextMod = "Shifter_v1YXtreme";
 ```
 
 Finally start the server, including ModCarousel.cs in the exec parameter. For servers using InfiniteSpawn the command would be something like this:
