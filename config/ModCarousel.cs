@@ -43,7 +43,7 @@ $Server::adminName = "YOURNAMEHERE";
 $ChangeModReminder = "<f1>Server mod can be changed by going to <f2>Vote<f0> > <f2>Change Mission<f0> > <f2>Change Mod<f1>.";
 
 //============================== Server Information visible to players
-$Server::Info = "A server where you can change the mod running on it!\nDon't like the mod running on the server? Vote > Change Mission > Change Mod\nAdmin: YOURCONTACTINFOHERE";
+$Server::Info = "A server where you can change the mod running on it!\nDon't like the mod running on the server? Vote > Change Mission > Change Mod\nAdmin: "@ $Server::adminName @" - "@ $Server::emailAddress @" -"@ $Server::webAddress;
 $Server::JoinMOTD = "<jc><f1>Welcome to the Multi-Mod Carousel\nGo to Vote -> Change Mission and select from the \"Change Mod\" category to change the running mod.";
 
 //========================================= Team Names and Default Skins
@@ -70,9 +70,9 @@ $Server::VoteWinMargin = "0.699999";		// Ratio of Yeh to Neh to win vote.
 $Server::VotingTime = "20";			// Length Of Votes if people are voting.
 //== Various other voting variables
 //== NOTE: DEFINITELY do not alter these, as they are needed to ensure voting is available
-$Server::PAMission = TRUE;
-$Server::PVMission = TRUE;
-$Server::VotingEnabled = TRUE;
+$Server::PAMission = TRUE;  //== Allow Public Admins to change the mission. Sometimes also controls whether anyone can vote to change the mission
+$Server::PVMission = TRUE;  //== Allow votes to change the mission
+$Server::VotingEnabled = TRUE;  //== Allow voting at all
 $Server::TourneyMode = FALSE;			// Disable Tournament Mode (affects voting)
 //
 //===== Mod-specific mandatory/security fields
@@ -95,8 +95,8 @@ $GodAdminPassword = ""; //== Sometimes called Master Admin. Complete and total r
 $OwnerPassword = ""; //== Password for the owner of the server. Often used in place of God Admin, but a handful of mods use them together
 //
 //== Anarchy
-$Anarchy:PAMission = TRUE;
-$Anarchy:PVMission = TRUE;
+$Anarchy:PAMission = $Server::PAMission;
+$Anarchy:PVMission = $Server::PVMission;
 //
 //== Apocalypse
 // SuperAdmin Passwords:
@@ -114,7 +114,7 @@ $Apocalypse::Public[3] = "";
 $Apocalypse::Public[4] = "";
 $Apocalypse::Public[5] = "";
 // Voting
-$Apocalypse::PublicChngMission = TRUE;
+$Apocalypse::PublicChngMission = $Server::PVMission;
 //
 //== BioWasteland
 //== NOTE: most options for BioWasteland are the same as Shifter, only with the "$Shifter::" prefix replaced with "$Wasteland::"
@@ -150,8 +150,8 @@ $Admin = $Server::adminName;
 $Rules = $ChangeModReminder;
 //
 //== HaVoC
-$HaVoC::PAMission = TRUE;
-$HaVoC::PVMission = TRUE;
+$HaVoC::PAMission = $Server::PAMission;
+$HaVoC::PVMission = $Server::PVMission;
 $HaVoC::SADPassword[1] = $SuperAdminPassword;
 $HaVoC::SADPassword[2] = $UltraAdminPassword;
 $HaVoC::MasterSADPassword[1] = $GodAdminPassword;
@@ -181,11 +181,11 @@ $hh::SadPassword[2] = $GodAdminPassword;
 $hh::SadPassword[3] = $OwnerPassword;
 //
 //== Insomniax
-$Insomniax::PAMission = TRUE;
-$Insomniax::PVMission = TRUE;
+$Insomniax::PAMission = $Server::PAMission;
+$Insomniax::PVMission = $Server::PVMission;
 //
 //== Meltdown
-$Meltdown::ChangeMissionVote = True;
+$Meltdown::ChangeMissionVote = $Server::PVMission;
 $Meltdown::JoinMOTD = $Server::JoinMOTD;
 $Meltdown::KickMessage = $Admin::KickMessage;
 // #######################################################
@@ -237,8 +237,8 @@ $FriendPassword = ""; //== Friends of the community or owner. Lowest admin rank
 $MemberPassword = ""; //== Typically for Clan members. Lower than regular admin rank
 //
 //== Paintball
-$Paintball::PAMission = TRUE;
-$Paintball::PVMission = TRUE;
+$Paintball::PAMission = $Server::PAMission;
+$Paintball::PVMission = $Server::PVMission;
 //
 //== PAINTBALL V. *TACTICAL_XCAL*
 $ServerHost = $Server::ownerName; // Put Your Tribes Name Here, you will be the 1st person to have XList access
@@ -256,14 +256,14 @@ $XCalibur::XAPassword[0] = $OwnerPassword; // PUT YOUR PASSWORD HERE AND DON'T D
 $XCalibur::XAPassword[1] = $GodAdminPassword;
 //
 //== Renegades
-$Reneg::PAMission = TRUE;
-$Reneg::PVMission = TRUE;
-$Reneg::VoteMission = TRUE;
+$Reneg::PAMission = $Server::PAMission;
+$Reneg::PVMission = $Server::PVMission;
+$Reneg::VoteMission = $Server::PVMission;
 $Reneg::HostName = $Server::HostName @ "<f0> Server"; //== Some Renegades code needs the text "<f0> Server" appended to the host name for some reason
 $Owner::Name = $Server::ownerName;
 //
 //== SEX mod
-$novote = FALSE;
+$novote = !$Server::VotingEnabled;
 //
 //== Shifter (various versions)
 $Shifter::WelcomeMsg = $Server::JoinMOTD;
@@ -277,7 +277,7 @@ $Server::SuperAdminPassword = $SuperAdminPassword;      // This is the password 
 $Shifter::TeamKillMsg = "You have been kicked and banned for team killing. Aim a little better next time. Email: " @ $Shifter::emailAddress @ " for reinstatement.";
 $Shifter::PublicNotice = $ChangeModReminder;
 //
-//== Shifter 9-28-2000 and later (and some variants like v1G)
+//== Shifter 9-28-2000 and later (and some variants like v1G, GTC, 2K4/2K5)
 $Shifter::TwoMinute = "True";		// -- Two Minute Warning Notice On/Off (Default = True)
 $Server::Password2 = "";		// Server Password  - One that can be issued in-game -- Default: sbamatch
 //==== Wild card IP's must just be left blank. Do NOT use the * in place of an octet. Note below for an example.
@@ -310,12 +310,12 @@ $Admin::SuperPassword[0] = $SuperAdminPassword;
 $Admin::MasterPassword[0] = $UltraAdminPassword;
 $Admin::MasterPassword[1] = $GodAdminPassword;
 $Admin::OwnerPassword[0] = $OwnerPassword;
-$ultra_renegades::PAMission = TRUE;
-$ultra_renegades::PVMission = TRUE;
+$ultra_renegades::PAMission = $Server::PAMission;
+$ultra_renegades::PVMission = $Server::PVMission;
 //
 //== Ultra Renegades ZX
 //== NOTE: Much like BioWasteland and Shifter, URZX config options are the same as Ultra Renegades, only with "$ultra_renegades::" replaced with "$mega::"
-$mega::PAMission = TRUE;
+$mega::PAMission = $Server::PAMission;
 //
 //== Ultra_Tribal_Gods
 $TG::KickMessage     = "Email " @ $Server::emailAddress @ " if you wish to play here again.";// Message to be displayed to the Kickee
@@ -328,25 +328,21 @@ $TG::PAPassword[2] = $RegularAdminPassword;
 $TG::PAPassword[3] = $AdminPassword;
 //
 //== Ultra USW
-$USW:PAMission = TRUE;
-$USW:PVMission = TRUE;
+$USW:PAMission = $Server::PAMission;
+$USW:PVMission = $Server::PVMission;
 //
 //== XKmod
-$XKmod::PAMission = TRUE;
-$XKmod::PVMission = TRUE;
+$XKmod::PAMission = $Server::PAMission;
+$XKmod::PVMission = $Server::PVMission;
 //
 //=========== Master Server Listing. NOTE: This HAS been updated for the new servers
 $Server::CurrentMaster = "0";
 $Server::numMasters = "3";
 
-$Server::XLMaster0 = "IP:15.204.204.222:28000";
-$Server::XLMaster1 = "IP:15.204.204.222:28000";
-$Server::XLMaster2 = "IP:Broadcast:28001";
 $Server::XLMasterN0 = "IP:16.58.93.213:28000";
 $Server::XLMasterN1 = "IP:51.81.187.48:28000";
 $Server::XLMasterN2 = "IP:144.202.54.147:28000";
 
-$Server::MasterAddress0 = "t1m1.tribes1.co:28000";
 $Server::MasterAddressN0 = "t1m1.tribes1.co:28000 t1m1.tr1bes.us:28000 t1m1.pu.net:28000 t1m1.tribes0.com:28000 t1m1.kigen.co:28000 skbmaster.kigen.co:28000 t1m1.masters.tribesmasters.com:28000 t1m2.tribes1.co:28000 t1m2.pu.net:28000 t1m3.kigen.co:28000 t1m3.tribes1.co:28000 t1m3.pu.net:28000 t1m3.kigen.co:28000";
 $Server::MasterAddressN1 = "t1m1.tribes1.co:28000 t1m2.tribes1.co:28000 t1m3.tribes1.co:28000";
 $Server::MasterAddressN2 = "t1m1.pu.net:28000 t1m2.pu.net:28000 t1m3.pu.net:28000";
