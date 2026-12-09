@@ -82,7 +82,7 @@ If you removed mods and need to remove them from the Change Mod list, run **YYRe
 
 ### Test mod voting functions
 
-It's a good idea to test if you can successfully vote to switch to a Change Mod "mission" in each mod you want to run on the Carousel. Though it is rare, certain mods may have code (or errors) that inteferes with voting to change the mission. For example, most versions of ShifterX have disabled the vote to change mission function entirely.
+It's a good idea to test if you can successfully vote to switch to a Change Mod "mission" in each mod you want to run on the Carousel. Though it is rare, certain mods may have code (or a code error) that inteferes with voting to change the mission. For example, most versions of ShifterX have disabled the vote to change mission function entirely.
 
 ### Mod-specific missions
 
