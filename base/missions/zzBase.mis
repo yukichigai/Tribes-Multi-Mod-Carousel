@@ -667,6 +667,11 @@ $nextMod = "";
 // $nextMod = "Very_Long_Mod_Name_Here";
 export("$nextMod", "config\\nextmod.cs", false);
 
+//== Suggested by skelton/shadoh420, this will also ensure that even if
+//==  Server::refreshData is re-overridden and does something, the server will
+//==  just reload the same mission so that the mod change still applies.
+$nextMission[$missionName] = $missionName;
+
 centerprintall("<jc>Server will reboot in 30 seconds to load the new mod.", 5);
 messageall(1,"Server will reboot in 30 seconds to load the new mod.~waccess_denied.wav");
 schedule("centerprintall(\"<jc>Server will reboot in 25 seconds to load the new mod.\", 5);", 5);
