@@ -88,6 +88,10 @@ It's a good idea to test if you can successfully vote to switch to a Change Mod 
 
 Some mods come with missions that are specifically meant to be played with that mod and _only_ that mod. If you want to make it so these missions are only available when the mod is running, you can make a "missions" folder inside the mod folder. For example, you can put the missions that come with Ultra_RenegadesVX4 in Tribes\Ultra_RenegadesVX4\missions\\. Tribes will automatically load those missions whenever Ultra_RenegadesVX4 is running, but will _not_ load them when other mods are chosen.
 
+### Check for orphaned .dsc files (Mission Description)
+
+On the topic of missions, almost all Tribes mods assume that if a .dsc file exists then there is a corresponding .mis mission file. Some mods also include fixed .dsc files for certain popular missions without including the .mis file itself. If a .mis file is _not_ present when a .dsc file is then this can cause the server to lock up when it tries to load the mission. Check all missions folders (base, config, or mod-specific) and make sure you do not have any orphaned .dsc files.
+
 ### Displayed mod name
 
 Because of the changes made to console.cs, you can now easily override what is shown in the Mod Name/Server Type column for the server. All you need to do is change the value for $modList in the server configuration file. For example, if you want to change the display for the mod in the "Renegades_4" folder, just add the following line to Tribes\Renegades_4\Renegades_4.cs:
